@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareSync | Advanced Hospital Management System</title>
+    <meta name="description" content="CareSync — A premium hospital management platform for patients, doctors, and administrators. Book appointments, manage records, and streamline healthcare.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container"></div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         HOME PAGE  (visible by default for unauthenticated visitors)
+    ═══════════════════════════════════════════════════════════════════ -->
+    <div id="home-page">
+
+        <!-- ── NAVBAR ─────────────────────────────────────────────────── -->
+        <nav class="home-nav" id="home-nav">
+            <a href="#" class="nav-brand" onclick="event.preventDefault()">
+                <span class="nav-brand-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                    </svg>
+                </span>
+                CareSync
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home-hero">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#" class="nav-btn-login" onclick="event.preventDefault(); showHomePage(false);">Login</a></li>
+            </ul>
+            <div style="display:flex;align-items:center;gap:8px;">
+                <button class="nav-theme-btn" id="home-theme-btn" title="Toggle dark/light mode" aria-label="Toggle theme"></button>
+                <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile nav drawer -->
+        <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+            <a href="#home-hero">🏠 Home</a>
+            <a href="#features">⚡ Features</a>
+            <a href="#about">ℹ️ About</a>
+            <a href="#services">🩺 Services</a>
+            <a href="#contact">📬 Contact</a>
+            <a href="#" class="btn-mobile-login" onclick="event.preventDefault(); showHomePage(false);">Login to CareSync →</a>
+        </div>
+
+        <!-- ── HERO ───────────────────────────────────────────────────── -->
+        <section class="hero-section" id="home-hero">
+            <div class="hero-grid">
+                <!-- Left: Text -->
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span class="hero-badge-dot"></span>
+                        Trusted by 500+ Healthcare Professionals
+                    </div>
+                    <h1 class="hero-headline">
+                        Advanced <span>Hospital</span><br>Management System
+                    </h1>
+                    <p class="hero-sub">
+                        Streamlining Healthcare Operations for Doctors, Patients,
+                        and Administrators — all in one powerful, secure platform.
+                    </p>
+                    <div class="hero-cta-row">
+                        <button class="btn-hero-primary" onclick="showHomePage(false)">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+                            Login to Dashboard
+                        </button>
+                        <a href="#features" class="btn-hero-secondary">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 8 12 12 14 14"/></svg>
+                            Learn More
+                        </a>
+                    </div>
+                    <div class="hero-trust">
+                        <div class="hero-trust-avatars">
+                            <span>Dr</span><span>RN</span><span>PA</span><span>+</span>
+                        </div>
+                        <div class="hero-trust-text">
+                            <strong>500+ Professionals</strong>
+                            already using CareSync daily
+                        </div>
+                    </div>
+                </div>
+                <!-- Right: Visual Card -->
+                <div class="hero-visual">
+                    <div class="hero-card-main">
+                        <div class="hero-card-header">
+                            <div class="hero-card-avatar">🏥</div>
+                            <div class="hero-card-info">
+                                <h4>CareSync Dashboard</h4>
+                                <p>Live Hospital Overview</p>
+                            </div>
+                        </div>
+                        <div class="hero-stat-row">
+                            <div class="hero-stat-item">
+                                <div class="num">142</div>
+                                <div class="lbl">Active Doctors</div>
+                            </div>
+                            <div class="hero-stat-item">
+                                <div class="num">2.4k</div>
+                                <div class="lbl">Patients Today</div>
+                            </div>
+                            <div class="hero-stat-item">
+                                <div class="num">98%</div>
+                                <div class="lbl">Satisfaction</div>
+                            </div>
+                            <div class="hero-stat-item">
+                                <div class="num">14</div>
+                                <div class="lbl">Departments</div>
+                            </div>
+                        </div>
+                        <div class="hero-progress-wrap">
+                            <div class="hero-progress-label"><span>Today's Appointments</span><span>78%</span></div>
+                            <div class="hero-progress-bar"><div class="hero-progress-fill" data-width="78"></div></div>
+                            <div class="hero-progress-label"><span>Bed Occupancy</span><span>62%</span></div>
+                            <div class="hero-progress-bar"><div class="hero-progress-fill" data-width="62" style="background:linear-gradient(90deg,hsl(38,92%,50%),hsl(45,90%,55%))"></div></div>
+                        </div>
+                    </div>
+                    <!-- Floating accent cards -->
+                    <div class="hero-float-card" style="top:-18px;right:-24px;">
+                        <div class="hero-float-icon" style="background:#e8fdf2;">✅</div>
+                        <div class="fc-text"><strong>Appointment Confirmed</strong><span>Dr. Sarah — 10:30 AM</span></div>
+                    </div>
+                    <div class="hero-float-card" style="bottom:24px;left:-24px;">
+                        <div class="hero-float-icon" style="background:#fff0f6;">❤️</div>
+                        <div class="fc-text"><strong>Patient Recovery</strong><span>98% success rate</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── FEATURES ───────────────────────────────────────────────── -->
+        <section class="home-section features-section" id="features">
+            <div class="home-section-inner">
+                <div class="section-header-centered">
+                    <div class="section-tag fade-up">⚡ Core Features</div>
+                    <h2 class="section-heading fade-up fade-up-delay-1">Everything Healthcare Needs,<br>In One Platform</h2>
+                    <p class="section-sub fade-up fade-up-delay-2">A comprehensive suite of tools designed to modernize hospital operations, improve patient outcomes, and empower medical professionals.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card fade-up fade-up-delay-1">
+                        <div class="feature-icon" style="background:#e8f4fd;color:#2196F3;">👨‍⚕️</div>
+                        <h3>Doctor Management</h3>
+                        <p>Manage doctor profiles, schedules, specializations, and availability. Track performance and patient feedback in real-time.</p>
+                    </div>
+                    <div class="feature-card fade-up fade-up-delay-2">
+                        <div class="feature-icon" style="background:#e8fdf2;color:#4CAF50;">🧑‍🤝‍🧑</div>
+                        <h3>Patient Management</h3>
+                        <p>Complete patient records, history, and medical data management. Secure and compliant with healthcare data standards.</p>
+                    </div>
+                    <div class="feature-card fade-up fade-up-delay-3">
+                        <div class="feature-icon" style="background:#fff8e1;color:#FF9800;">📅</div>
+                        <h3>Appointment Scheduling</h3>
+                        <p>Intelligent slot-based booking system with automated reminders, real-time availability, and conflict prevention.</p>
+                    </div>
+                    <div class="feature-card fade-up fade-up-delay-1">
+                        <div class="feature-icon" style="background:#fce4ec;color:#E91E63;">📋</div>
+                        <h3>Electronic Medical Records</h3>
+                        <p>Digitize and centralize patient medical records for instant access by authorized medical staff across departments.</p>
+                    </div>
+                    <div class="feature-card fade-up fade-up-delay-2">
+                        <div class="feature-icon" style="background:#f3e5f5;color:#9C27B0;">💊</div>
+                        <h3>Prescription Management</h3>
+                        <p>Digital prescriptions, medication tracking, refill requests, and pharmacy integration for seamless patient care.</p>
+                    </div>
+                    <div class="feature-card fade-up fade-up-delay-3">
+                        <div class="feature-icon" style="background:#e8eaf6;color:#3F51B5;">📊</div>
+                        <h3>Hospital Analytics &amp; Reports</h3>
+                        <p>Powerful dashboards and reports with key hospital KPIs, appointment trends, department performance, and financial summaries.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── ABOUT ──────────────────────────────────────────────────── -->
+        <section class="home-section about-section" id="about">
+            <div class="home-section-inner">
+                <div class="about-grid">
+                    <div class="about-visual">
+                        <div class="about-main-card fade-up">
+                            <div class="about-main-card-icon">🏥</div>
+                            <h3>Our Mission</h3>
+                            <p>CareSync exists to bridge the gap between modern technology and quality healthcare delivery — making hospitals smarter, patients healthier, and doctors more effective.</p>
+                        </div>
+                        <div class="about-float-stat fade-up fade-up-delay-2">
+                            <div class="num">10+</div>
+                            <div class="lbl">Years of Innovation</div>
+                        </div>
+                    </div>
+                    <div class="fade-up fade-up-delay-1">
+                        <div class="section-tag">ℹ️ About CareSync</div>
+                        <h2 class="section-heading">Built for the Future<br>of Healthcare</h2>
+                        <p class="section-sub" style="margin-bottom:0;">CareSync is a cutting-edge hospital management system designed to simplify complex healthcare workflows. Our platform connects patients, doctors, and administrators in a secure, intuitive, and highly efficient ecosystem.</p>
+                        <ul class="about-list">
+                            <li>
+                                <span class="about-check">✓</span>
+                                <div>
+                                    <h4>Patient-First Design</h4>
+                                    <p>Patients can book appointments, view medical history, and communicate with doctors — all from one place.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="about-check">✓</span>
+                                <div>
+                                    <h4>Empowering Medical Staff</h4>
+                                    <p>Doctors get intelligent scheduling tools, patient insights, and digital workflows to focus on what matters most — care.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="about-check">✓</span>
+                                <div>
+                                    <h4>Admin Efficiency</h4>
+                                    <p>Administrators gain full visibility over hospital operations, staff management, and analytics from a unified dashboard.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="about-check">✓</span>
+                                <div>
+                                    <h4>Secure &amp; Compliant</h4>
+                                    <p>Enterprise-grade security with role-based access, encrypted data, and full audit trails.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── SERVICES ───────────────────────────────────────────────── -->
+        <section class="home-section services-section" id="services">
+            <div class="home-section-inner">
+                <div class="section-header-centered">
+                    <div class="section-tag fade-up">🩺 Our Services</div>
+                    <h2 class="section-heading fade-up fade-up-delay-1">Comprehensive Healthcare Services</h2>
+                    <p class="section-sub fade-up fade-up-delay-2">From online booking to full hospital administration — CareSync delivers end-to-end digital healthcare services.</p>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card fade-up">
+                        <span class="service-icon">📱</span>
+                        <h3>Online Appointments</h3>
+                        <p>Book and manage appointments 24/7 from any device with real-time slot availability.</p>
+                    </div>
+                    <div class="service-card fade-up fade-up-delay-1">
+                        <span class="service-icon">🗓️</span>
+                        <h3>Doctor Availability</h3>
+                        <p>Doctors set their own schedules and availability windows. Patients see live slots.</p>
+                    </div>
+                    <div class="service-card fade-up fade-up-delay-2">
+                        <span class="service-icon">📁</span>
+                        <h3>Patient Records</h3>
+                        <p>Centralized digital patient files accessible by authorized staff across all departments.</p>
+                    </div>
+                    <div class="service-card fade-up fade-up-delay-3">
+                        <span class="service-icon">🔐</span>
+                        <h3>Secure Authentication</h3>
+                        <p>Multi-role login system with JWT tokens, Firebase Auth, and session management.</p>
+                    </div>
+                    <div class="service-card fade-up fade-up-delay-4">
+                        <span class="service-icon">🏛️</span>
+                        <h3>Hospital Administration</h3>
+                        <p>Full admin control over staff, departments, billing, and operational reports.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── STATISTICS ──────────────────────────────────────────────── -->
+        <section class="stats-section" id="stats">
+            <div class="stats-grid">
+                <div class="stat-card fade-up">
+                    <span class="stat-icon">👨‍⚕️</span>
+                    <div class="stat-number" data-counter="142" data-suffix="+">0</div>
+                    <div class="stat-label">Registered Doctors</div>
+                </div>
+                <div class="stat-card fade-up fade-up-delay-1">
+                    <span class="stat-icon">🧑‍🤝‍🧑</span>
+                    <div class="stat-number" data-counter="5800" data-suffix="+">0</div>
+                    <div class="stat-label">Active Patients</div>
+                </div>
+                <div class="stat-card fade-up fade-up-delay-2">
+                    <span class="stat-icon">📅</span>
+                    <div class="stat-number" data-counter="24000" data-suffix="+">0</div>
+                    <div class="stat-label">Appointments Handled</div>
+                </div>
+                <div class="stat-card fade-up fade-up-delay-3">
+                    <span class="stat-icon">🏢</span>
+                    <div class="stat-number" data-counter="14" data-suffix="">0</div>
+                    <div class="stat-label">Medical Departments</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── TESTIMONIALS ───────────────────────────────────────────── -->
+        <section class="home-section testimonials-section" id="testimonials">
+            <div class="home-section-inner">
+                <div class="section-header-centered">
+                    <div class="section-tag fade-up">💬 Testimonials</div>
+                    <h2 class="section-heading fade-up fade-up-delay-1">Trusted by Healthcare Professionals</h2>
+                    <p class="section-sub fade-up fade-up-delay-2">Hear from the doctors, patients, and administrators who rely on CareSync every day.</p>
+                </div>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card fade-up">
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-text">"CareSync transformed how I manage my patient appointments. The scheduling system is intuitive and the real-time slot availability has eliminated double bookings entirely."</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar" style="background:linear-gradient(135deg,#2196F3,#1976D2);">SM</div>
+                            <div class="testimonial-author-info">
+                                <h4>Dr. Sarah Mitchell</h4>
+                                <p>Cardiologist, City General Hospital</p>
+                            </div>
+                            <span class="testimonial-badge">Doctor</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-card fade-up fade-up-delay-1">
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-text">"As a patient, booking appointments used to be a hassle. With CareSync, I can see available slots, choose my doctor, and get instant confirmation. It's incredibly convenient."</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar" style="background:linear-gradient(135deg,#E91E63,#C2185B);">RK</div>
+                            <div class="testimonial-author-info">
+                                <h4>Riya Kapoor</h4>
+                                <p>Patient — Regular User</p>
+                            </div>
+                            <span class="testimonial-badge">Patient</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-card fade-up fade-up-delay-2">
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-text">"The admin dashboard gives us complete visibility into hospital operations. Staff management, analytics, and reporting — everything we need in one centralized platform."</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar" style="background:linear-gradient(135deg,#4CAF50,#388E3C);">AJ</div>
+                            <div class="testimonial-author-info">
+                                <h4>Arjun Joshi</h4>
+                                <p>Hospital Administrator</p>
+                            </div>
+                            <span class="testimonial-badge">Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── CONTACT ────────────────────────────────────────────────── -->
+        <section class="home-section contact-section" id="contact">
+            <div class="home-section-inner">
+                <div class="contact-grid">
+                    <div class="contact-info fade-up">
+                        <div class="section-tag">📬 Contact Us</div>
+                        <h2>Get in Touch<br>with CareSync</h2>
+                        <p>Have questions about our platform? Our team is here to help. Reach out through the form or contact us directly.</p>
+                        <div class="contact-detail">
+                            <div class="contact-detail-icon">📧</div>
+                            <div class="contact-detail-text">
+                                <strong>Email Support</strong>
+                                <span>support@caresync.health</span>
+                            </div>
+                        </div>
+                        <div class="contact-detail">
+                            <div class="contact-detail-icon">📞</div>
+                            <div class="contact-detail-text">
+                                <strong>Phone Support</strong>
+                                <span>+1 (800) CARE-SYNC</span>
+                            </div>
+                        </div>
+                        <div class="contact-detail">
+                            <div class="contact-detail-icon">📍</div>
+                            <div class="contact-detail-text">
+                                <strong>Head Office</strong>
+                                <span>123 Healthcare Blvd, Medical District, CA 90210</span>
+                            </div>
+                        </div>
+                        <div class="contact-detail">
+                            <div class="contact-detail-icon">⏰</div>
+                            <div class="contact-detail-text">
+                                <strong>Support Hours</strong>
+                                <span>Mon–Fri: 8 AM – 8 PM · Sat: 10 AM – 4 PM</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-form-card fade-up fade-up-delay-1">
+                        <h3 style="font-size:20px;font-weight:800;margin:0 0 24px;">Send us a Message</h3>
+                        <form id="contact-form">
+                            <div class="contact-form-grid">
+                                <div class="form-group">
+                                    <label for="contact-name">Full Name</label>
+                                    <input type="text" id="contact-name" placeholder="Your full name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="contact-email">Email Address</label>
+                                    <input type="email" id="contact-email" placeholder="your@email.com" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-subject">Subject</label>
+                                <select id="contact-subject">
+                                    <option value="">Select a subject…</option>
+                                    <option>General Inquiry</option>
+                                    <option>Technical Support</option>
+                                    <option>Partnership / Enterprise</option>
+                                    <option>Feedback</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-message">Message</label>
+                                <textarea id="contact-message" rows="5" placeholder="Tell us how we can help…" required></textarea>
+                            </div>
+                            <button type="submit" class="btn-contact-submit">
+                                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── FOOTER ──────────────────────────────────────────────────── -->
+        <footer class="home-footer">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-brand-logo">
+                        <span class="footer-brand-logo-icon">❤️</span>
+                        CareSync
+                    </div>
+                    <p>Advanced Hospital Management System — empowering healthcare professionals and patients with cutting-edge digital tools.</p>
+                    <div class="footer-social">
+                        <a href="#" title="Twitter">🐦</a>
+                        <a href="#" title="LinkedIn">💼</a>
+                        <a href="#" title="Facebook">📘</a>
+                        <a href="#" title="Instagram">📸</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home-hero">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>For Healthcare</h4>
+                    <ul>
+                        <li><a href="#">For Doctors</a></li>
+                        <li><a href="#">For Patients</a></li>
+                        <li><a href="#">For Hospitals</a></li>
+                        <li><a href="#">For Admins</a></li>
+                        <li><a href="#" onclick="event.preventDefault(); showHomePage(false);">Login Portal</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms &amp; Conditions</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">HIPAA Compliance</a></li>
+                        <li><a href="#">Security Info</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 CareSync Health Technologies. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+        </footer>
+
+    </div><!-- /#home-page -->
+
+    <!-- 1. Authentication View (Shown when Login is clicked) -->
+    <div id="auth-screen" class="auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="auth-logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                </div>
+                <h2>Welcome to CareSync</h2>
+                <p class="subtitle">Please login or register to continue</p>
+                <button onclick="showHomePage(true)" style="margin-top:10px; background:none; border:none; color:var(--primary); cursor:pointer; font-size:13px; font-weight:600; font-family:var(--font-sans); display:inline-flex; align-items:center; gap:6px;">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                    Back to Home
+                </button>
+            </div>
+
+            <!-- Role Selector Tabs in Login -->
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-role="patient" onclick="switchAuthRole('patient')">Patient</button>
+                <button class="auth-tab" data-role="doctor" onclick="switchAuthRole('doctor')">Doctor</button>
+                <button class="auth-tab" data-role="admin" onclick="switchAuthRole('admin')">Admin</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block" style="margin-top: 24px;">
+                    Login Account
+                </button>
+                <p class="subtitle" style="text-align: center; margin-top: 16px;" id="register-toggle-text">
+                    Don't have a patient account? <a href="#" onclick="toggleAuthForm('register')">Register here</a>
+                </p>
+            </form>
+
+            <!-- Register Form (Patient Only) -->
+            <form id="register-form" onsubmit="handleRegister(event)" style="display: none;">
+                <div class="form-group">
+                    <label for="reg-name">Full Name</label>
+                    <input type="text" id="reg-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">Email Address</label>
+                    <input type="email" id="reg-email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-phone">Phone Number</label>
+                    <input type="tel" id="reg-phone" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Password</label>
+                    <input type="password" id="reg-password" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-history">Medical History (Optional)</label>
+                    <textarea id="reg-history" class="form-control"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block" style="margin-top: 24px;">
+                    Create Patient Account
+                </button>
+                <p class="subtitle" style="text-align: center; margin-top: 16px;">
+                    Already have an account? <a href="#" onclick="toggleAuthForm('login')">Login here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. Dashboard View (Shown after successful login) -->
+    <div id="dashboard-screen" class="app-container" style="display: none;">
+        
+        <!-- Sidebar Navigation (Adapts based on role) -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                </div>
+                <span class="brand-name">CareSync</span>
+            </div>
+
+            <!-- Navigation Links -->
+            <ul class="nav-menu">
+                <!-- Patient Nav -->
+                <li class="nav-item patient-nav active" data-tab="patient-doctors">
+                    <button onclick="switchTab('patient-doctors')">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        Find Doctors
+                    </button>
+                </li>
+                <li class="nav-item patient-nav" data-tab="patient-appointments">
+                    <button onclick="switchTab('patient-appointments')">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+                        My Appointments
+                    </button>
+                </li>
+
+                <!-- Doctor Nav -->
+                <li class="nav-item doctor-nav" data-tab="doctor-schedule">
+                    <button onclick="switchTab('doctor-schedule')">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
+                        Daily Agenda
+                    </button>
+                </li>
+                <li class="nav-item doctor-nav" data-tab="doctor-availability">
+                    <button onclick="switchTab('doctor-availability')">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        Set Availability
+                    </button>
+                </li>
+
+                <!-- Admin Nav -->
+                <li class="nav-item admin-nav" data-tab="admin-dashboard">
+                    <button onclick="switchTab('admin-dashboard')">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                        Admin Dashboard
+                    </button>
+                </li>
+                <li class="nav-item admin-nav" data-tab="admin-doctors">
+                    <button onclick="switchTab('admin-doctors')">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                        Manage Doctors
+                    </button>
+                </li>
+                <li class="nav-item admin-nav" data-tab="admin-users">
+                    <button onclick="switchTab('admin-users')">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg>
+                        Manage Admins
+                    </button>
+                </li>
+                <li class="nav-item admin-nav" data-tab="admin-db">
+                    <button onclick="switchTab('admin-db')">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+                        Database Browser
+                    </button>
+                </li>
+            </ul>
+
+            <!-- Logout and Theme toggle in Footer -->
+            <div class="sidebar-footer">
+                <button onclick="handleLogout()" class="btn btn-secondary btn-block" style="border: none; justify-content: flex-start; padding: 12px 16px;">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                    Logout Account
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Panel Content -->
+        <main class="main-wrapper">
+            
+            <!-- Header bar -->
+            <header class="top-header">
+                <div class="header-title-container">
+                    <h1 id="active-tab-title">Find Doctors</h1>
+                </div>
+                <div class="header-controls">
+                    <!-- Theme Toggle -->
+                    <button id="theme-toggle" class="icon-btn" onclick="toggleTheme()" aria-label="Toggle Dark Mode">
+                        <svg id="theme-icon-sun" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                        <svg id="theme-icon-moon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    </button>
+                    <!-- Role Display -->
+                    <div id="role-indicator-badge" class="role-badge patient">Patient</div>
+                    
+                    <!-- Profile Menu -->
+                    <div class="user-profile-menu">
+                        <div id="profile-initials" class="user-avatar"></div>
+                        <div class="user-details">
+                            <span id="profile-name" class="user-name"></span>
+                            <span id="profile-email" class="user-role"></span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Sub-panes (Tabs) -->
+            <div class="content-body">
+                
+                <!-- TAB 1: Patient Find Doctors -->
+                <div id="patient-doctors-tab" class="tab-pane active">
+                    <div class="section-header">
+                        <div>
+                            <h2 class="section-title">Book an Appointment</h2>
+                            <p class="subtitle">Search and filter for experienced specialists nearby</p>
+                        </div>
+                    </div>
+
+                    <!-- Search and Filter Bar -->
+                    <div class="filter-bar">
+                        <div class="search-input-wrapper">
+                            <svg class="search-icon-svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                            <input type="text" id="doc-search" class="form-control" aria-label="Search doctors by name or specialty" oninput="filterDoctors()">
+                        </div>
+                    </div>
+
+                    <!-- Specialty Filters -->
+                    <div class="specialty-tags" id="specialty-tags-container">
+                        <!-- Filled Dynamically in app.js -->
+                    </div>
+
+                    <!-- Doctor Grid -->
+                    <div class="grid-cols-3" id="doctors-list-grid" style="margin-top: 24px;">
+                        <!-- Doctor Cards Rendered Dynamically -->
+                    </div>
+                </div>
+
+                <!-- TAB 2: Patient My Appointments -->
+                <div id="patient-appointments-tab" class="tab-pane">
+                    <div class="section-header">
+                        <div>
+                            <h2 class="section-title">My Appointments</h2>
+                            <p class="subtitle">Track your upcoming visits and medical logs</p>
+                        </div>
+                    </div>
+
+                    <div class="appointment-list" id="patient-appointments-list">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- TAB 3: Doctor Schedule Agenda -->
+                <div id="doctor-schedule-tab" class="tab-pane">
+                    <div class="section-header">
+                        <div>
+                            <h2 class="section-title">Daily Schedule Agenda</h2>
+                            <p class="subtitle">Select date to inspect upcoming patient slots and update appointment logs</p>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <label for="doctor-agenda-date" style="font-weight: 600; font-size: 13px;">Date:</label>
+                            <input type="date" id="doctor-agenda-date" class="form-control" style="width: auto;" onchange="loadDoctorSchedule()">
+                        </div>
+                    </div>
+
+                    <div class="appointment-list" id="doctor-schedule-list">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- TAB 4: Doctor Set Availability -->
+                <div id="doctor-availability-tab" class="tab-pane">
+                    <div class="section-header">
+                        <div>
+                            <h2 class="section-title">Manage Availability Calendar</h2>
+                            <p class="subtitle">Set your working shifts. Patients will book 30-minute slots inside these hours.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid-layout">
+                        <!-- Left Panel: Set Hours Form -->
+                        <div class="card">
+                            <h3 class="card-title">Set Working Hours</h3>
+                            <form id="set-avail-form" onsubmit="handleSaveAvailability(event)">
+                                <div class="form-group">
+                                    <label for="avail-date">Date</label>
+                                    <input type="date" id="avail-date" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="avail-start">Start Time</label>
+                                    <input type="time" id="avail-start" class="form-control" value="09:00" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="avail-end">End Time</label>
+                                    <input type="time" id="avail-end" class="form-control" value="17:00" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-block" style="margin-top: 16px;">
+                                    Save Shift Hours
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Right Panel: Existing Availabilities -->
+                        <div class="card">
+                            <h3 class="card-title">Active Availability Slots</h3>
+                            <div class="table-responsive">
+                                <table class="custom-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Working Hours</th>
+                                            <th>Slots Count</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="doctor-availabilities-table-body">
+                                        <!-- Loaded dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 5: Admin Dashboard Reports -->
+                <div id="admin-dashboard-tab" class="tab-pane">
+                    <div class="section-header">
+                        <div>
+                            <h2 class="section-title">Operational Reports</h2>
+                            <p class="subtitle">Aggregated system metrics and real-time activity trends</p>
+                        </div>
+                    </div>
+
+                    <!-- Metrics Stats -->
+                    <div class="grid-cols-4" id="admin-stats-grid" style="margin-bottom: 32px;">
+                        <!-- Generated dynamically -->
+                    </div>
+
+                    <!-- Graph Trend & Status breakdown -->
+                    <div class="grid-layout" style="grid-template-columns: 1.5fr 1fr; margin-bottom: 32px;">
+                        <!-- CSS Bar Chart -->
+                        <div class="card">
+                            <h3 class="card-title">Daily Booking Trend (7-Day Activity)</h3>
+                            <div class="chart-container" id="trend-chart-container">
+                                <!-- Bars populated dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Status Breakdown List -->
+                        <div class="card">
+                            <h3 class="card-title">Appointment Status Ratio</h3>
+                            <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 16px;" id="admin-breakdown-list">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Doctor Rankings Table -->
+                    <div class="card">
+                        <h3 class="card-title">Doctor Consultation Metrics</h3>
+                        <div class="table-responsive">
+                            <table class="custom-table">
+                                <thead>
+                                    <tr>
+                                        <th>Doctor Name</th>
+                                        <th>Specialty</th>
+                                        <th>Total Bookings</th>
+                                        <th>Completed Visits</th>
+                                        <th>Earnings</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-doc-rankings-body">
+                                    <!-- Loaded dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 6: Admin Manage Doctors -->
+                <div id="admin-doctors-tab" class="tab-pane">
+                    <div class="section-header">
+                        <div>
+                            <h2 class="section-title">Manage Medical Staff</h2>
+                            <p class="subtitle">Register or remove medical professionals from the CareSync registry</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="openAddDoctorModal()">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 6px;"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                            Add New Doctor
+                        </button>
+                    </div>
+
+                    <!-- Doctors Admin List -->
+                    <div class="card">
+                        <div class="table-responsive">
+                            <table class="custom-table">
+                                <thead>
+                                    <tr>
+                                        <th>Doctor</th>
+                                        <th>Specialization</th>
+                                        <th>Experience</th>
+                                        <th>Email</th>
+                                        <th>Consultation Fee</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-doctors-table-body">
+                                    <!-- Loaded dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 7: Admin Account Management -->
+                <div id="admin-users-tab" class="tab-pane">
+                    <div class="section-header">
+                        <div>
+                            <h2 class="section-title">Admin Account Management</h2>
+                            <p class="subtitle">Create, update, and remove privileged CareSync administrators</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="openAdminModal()">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 6px;"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                            Create Admin
+                        </button>
+                    </div>
+                    <div class="card">
+                        <div class="table-responsive">
+                            <table class="custom-table">
+                                <thead>
+                                    <tr>
+                                        <th>Admin</th>
+                                        <th>Role</th>
+                                        <th>Phone</th>
+                                        <th>Status</th>
+                                        <th>Updated</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-users-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 8: Admin DB Explorer -->
+                <div id="admin-db-tab" class="tab-pane">
+                    <div class="section-header">
+                        <div>
+                            <h2 class="section-title">Database Explorer</h2>
+                            <p class="subtitle">Direct relational query viewer simulating SQL tables</p>
+                        </div>
+                        <button class="btn btn-secondary" onclick="resetDatabaseState()">
+                            Clear Database
+                        </button>
+                    </div>
+
+                    <!-- DB Browser Interface -->
+                    <div class="db-tab-container">
+                        <div class="db-selector-menu">
+                            <button class="db-select-btn active" data-table="doctors" onclick="viewDBTable('doctors')">Doctors Table</button>
+                            <button class="db-select-btn" data-table="admins" onclick="viewDBTable('admins')">Admins Table</button>
+                            <button class="db-select-btn" data-table="patients" onclick="viewDBTable('patients')">Patients Table</button>
+                            <button class="db-select-btn" data-table="appointments" onclick="viewDBTable('appointments')">Appointments Table</button>
+                            <button class="db-select-btn" data-table="availability" onclick="viewDBTable('availability')">Availability Table</button>
+                            <button class="db-select-btn" data-table="audit_logs" onclick="viewDBTable('audit_logs')">Audit Logs</button>
+                        </div>
+                        <div class="db-data-view">
+                            <div class="table-responsive">
+                                <table class="custom-table" id="db-viewer-table">
+                                    <!-- Dynamic headers and rows -->
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Booking Modal (Patient View) -->
+    <div class="modal-overlay" id="booking-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="booking-modal-title">Book Appointment</h3>
+                <button class="icon-btn" onclick="closeBookingModal()" style="border: none; background: transparent;">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+            </div>
+            <div class="modal-body" id="booking-modal-body">
+                <div style="display: flex; gap: 16px; margin-bottom: 20px; align-items: center;">
+                    <img id="booking-doc-avatar" class="doctor-avatar-img" src="" alt="Doctor">
+                    <div>
+                        <h4 id="booking-doc-name" style="font-size: 16px; font-weight: 700;">Dr. Sarah</h4>
+                        <p id="booking-doc-spec" style="font-size: 13px; color: var(--primary); font-weight: 600;">Cardiology</p>
+                        <p id="booking-doc-fee" style="font-size: 12px; color: var(--text-muted); font-weight: 500;">Fee: 800</p>
+                    </div>
+                </div>
+
+                <div class="booking-calendar-wrapper">
+                    <label style="font-size: 13px; font-weight: 600;">Select Date</label>
+                    <div class="days-nav" id="booking-calendar-days">
+                        <!-- Populated dynamically -->
+                    </div>
+
+                    <div class="slots-container">
+                        <label id="slots-header-label" style="font-size: 13px; font-weight: 600;">Available Slots</label>
+                        <div class="slots-grid" id="booking-slots-grid">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeBookingModal()">Cancel</button>
+                <button class="btn btn-primary" id="confirm-booking-btn" disabled onclick="handleConfirmBooking()">
+                    Confirm Booking
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Doctor Modal (Admin View) -->
+    <div class="modal-overlay" id="add-doctor-modal">
+        <div class="modal-content" style="max-width: 760px;">
+            <div class="modal-header">
+                <h3 class="modal-title" id="doctor-modal-title">Register New Doctor</h3>
+                <button class="icon-btn" onclick="closeAddDoctorModal()" style="border: none; background: transparent;">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+            </div>
+            <form id="add-doc-form" onsubmit="handleConfirmAddDoctor(event)" style="display: contents;">
+                <div class="modal-body">
+                    <div class="grid-cols-2" style="gap: 16px;">
+                        <div class="form-group">
+                            <label for="add-doc-name">Doctor Name</label>
+                            <input type="text" id="add-doc-name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="add-doc-email">Email Address</label>
+                            <input type="email" id="add-doc-email" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="grid-cols-2" style="gap: 16px;">
+                        <div class="form-group">
+                            <label for="add-doc-phone">Phone Number</label>
+                            <input type="tel" id="add-doc-phone" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="add-doc-license">Medical License Number</label>
+                            <input type="text" id="add-doc-license" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="grid-cols-2" style="gap: 16px;">
+                        <div class="form-group">
+                            <label for="add-doc-spec">Specialization</label>
+                            <select id="add-doc-spec" class="form-control" required>
+                                <option value="Cardiology">Cardiology</option>
+                                <option value="Pediatrics">Pediatrics</option>
+                                <option value="Dermatology">Dermatology</option>
+                                <option value="General Medicine">General Medicine</option>
+                                <option value="Psychiatry">Psychiatry</option>
+                                <option value="Orthopedics">Orthopedics</option>
+                                <option value="Neurology">Neurology</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="add-doc-department">Department</label>
+                            <input type="text" id="add-doc-department" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="grid-cols-2" style="gap: 16px;">
+                        <div class="form-group">
+                            <label for="add-doc-exp">Experience (Years)</label>
+                            <input type="number" id="add-doc-exp" class="form-control" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="add-doc-fee">Consultation Fee ($)</label>
+                            <input type="number" id="add-doc-fee" class="form-control" min="50" required>
+                        </div>
+                    </div>
+                    <div class="grid-cols-2" style="gap: 16px;">
+                        <div class="form-group">
+                            <label for="add-doc-qualification">Qualification</label>
+                            <input type="text" id="add-doc-qualification" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="add-doc-gender">Gender</label>
+                            <select id="add-doc-gender" class="form-control" required>
+                                <option value="Female">Female</option>
+                                <option value="Male">Male</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid-cols-2" style="gap: 16px;">
+                        <div class="form-group">
+                            <label for="add-doc-dob">Date of Birth</label>
+                            <input type="date" id="add-doc-dob" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="add-doc-status">Account Status</label>
+                            <select id="add-doc-status" class="form-control" required>
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid-cols-2" style="gap: 16px;">
+                        <div class="form-group">
+                            <label for="add-doc-avatar">Profile Picture URL</label>
+                            <input type="url" id="add-doc-avatar" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="add-doc-password">Password</label>
+                            <input type="password" id="add-doc-password" class="form-control" autocomplete="new-password">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="add-doc-address">Address</label>
+                        <textarea id="add-doc-address" class="form-control" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="add-doc-bio">Short Biography</label>
+                        <textarea id="add-doc-bio" class="form-control"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeAddDoctorModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="doctor-modal-submit">Register Staff</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add/Edit Admin Modal (Super Admin View) -->
+    <div class="modal-overlay" id="admin-account-modal">
+        <div class="modal-content" style="max-width: 620px;">
+            <div class="modal-header">
+                <h3 class="modal-title" id="admin-modal-title">Create Admin</h3>
+                <button class="icon-btn" onclick="closeAdminModal()" style="border: none; background: transparent;">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+            </div>
+            <form id="admin-account-form" onsubmit="handleConfirmAdmin(event)" style="display: contents;">
+                <div class="modal-body">
+                    <div class="grid-cols-2" style="gap: 16px;">
+                        <div class="form-group">
+                            <label for="admin-account-name">Full Name</label>
+                            <input type="text" id="admin-account-name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="admin-account-email">Email Address</label>
+                            <input type="email" id="admin-account-email" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="grid-cols-2" style="gap: 16px;">
+                        <div class="form-group">
+                            <label for="admin-account-phone">Phone Number</label>
+                            <input type="tel" id="admin-account-phone" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="admin-account-role">Role</label>
+                            <select id="admin-account-role" class="form-control" required>
+                                <option value="Hospital Admin">Hospital Admin</option>
+                                <option value="Operations Admin">Operations Admin</option>
+                                <option value="Super Admin">Super Admin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid-cols-2" style="gap: 16px;">
+                        <div class="form-group">
+                            <label for="admin-account-status">Status</label>
+                            <select id="admin-account-status" class="form-control" required>
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="admin-account-password">Password</label>
+                            <input type="password" id="admin-account-password" class="form-control" autocomplete="new-password">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="admin-account-picture">Profile Picture URL</label>
+                        <input type="url" id="admin-account-picture" class="form-control">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeAdminModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="admin-modal-submit">Save Admin</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Script Imports -->
+    <script type="module" src="app.js"></script>
+    <script type="module" src="home.js"></script>
+</body>
+</html>
